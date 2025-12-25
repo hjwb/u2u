@@ -4,6 +4,8 @@ import { IoIosSettings } from "react-icons/io";
 import { FaShoppingCart } from "react-icons/fa";
 import { GiChessQueen } from "react-icons/gi";
 import { FaBuilding } from "react-icons/fa";
+import { SiLevelsdotfyi } from "react-icons/si";
+import { SiVirustotal } from "react-icons/si";
 import { GrStakeholder } from "react-icons/gr";
 import Loader from "../common/Loader";
 import useDashboardStore from "../../store/dashboardStore";
@@ -163,7 +165,16 @@ function Graph() {
             </div>
             <div className="flex items-center gap-2">
               <FaShoppingCart className="text-[#4E7AD9]" />
-              Earned Reward - $ {dashboardData?.daily_profit.toFixed(4)}
+              Earned Level Reward - $ {dashboardData?.level_profit.toFixed(4)}
+            </div>
+            <div className="flex items-center gap-2">
+              <SiLevelsdotfyi className="text-stone-400" />
+              Earned Daily Reward - $ {dashboardData?.daily_profit.toFixed(4)}
+            </div>
+
+            <div className="flex items-center gap-2">
+              <SiVirustotal className="text-red-400" />
+              Earned Total Reward - $ {(parseFloat(dashboardData?.daily_profit) + parseFloat(dashboardData?.level_profit)).toFixed(4)}
             </div>
             <div className="flex items-center gap-2">
               <FaBuilding className="text-[#FFD166]" />
